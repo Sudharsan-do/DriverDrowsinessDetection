@@ -1,0 +1,17 @@
+* text=auto
+
+# Keep common binary artifacts untouched
+*.dat binary
+*.whl binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+
+# SVG and source files stay text-diff friendly
+*.svg text
+*.py text
+*.ino text
+*.md text

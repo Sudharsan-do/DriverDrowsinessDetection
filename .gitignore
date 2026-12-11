@@ -1,0 +1,53 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Build and packaging outputs
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Local secrets and env files
+.env
+.env.*
+*.local
+
+# Logs and runtime dumps
+*.log
+*.out
+*.pid
+
+# IDE/editor settings
+.vscode/
+.idea/
+
+# Arduino / embedded build artifacts
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.a
+*.d
+
+# Temporary files
+*.tmp
+*.temp

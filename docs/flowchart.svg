@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#121a33"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2b4d"/>
+      <stop offset="100%" stop-color="#16213f"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8ab4ff"/>
+    </marker>
+    <style>
+      .title { font: 700 40px 'Segoe UI', Arial, sans-serif; fill: #f8fbff; }
+      .subtitle { font: 500 20px 'Segoe UI', Arial, sans-serif; fill: #b7c8f2; }
+      .boxTitle { font: 700 24px 'Segoe UI', Arial, sans-serif; fill: #f5f8ff; }
+      .boxText { font: 500 17px 'Segoe UI', Arial, sans-serif; fill: #d7e3ff; }
+      .label { font: 700 16px 'Consolas', monospace; fill: #9dc0ff; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="920" fill="url(#bg)"/>
+
+  <text x="700" y="70" text-anchor="middle" class="title">Driver Drowsiness Detection - End-to-End Runtime Flow</text>
+  <text x="700" y="108" text-anchor="middle" class="subtitle">ESP32-CAM image stream + Python eye-state inference + real-time buzzer feedback loop</text>
+
+  <rect x="70" y="170" width="360" height="160" rx="18" fill="url(#card)" stroke="#5d7fd1" stroke-width="2"/>
+  <text x="250" y="215" text-anchor="middle" class="boxTitle">1) ESP32-CAM Capture</text>
+  <text x="100" y="248" class="boxText">- QVGA grayscale frame (esp_camera)</text>
+  <text x="100" y="277" class="boxText">- Camera pins configured in arduino.ino</text>
+  <text x="100" y="306" class="boxText">- Frame counter increments per frame</text>
+
+  <rect x="520" y="170" width="360" height="160" rx="18" fill="url(#card)" stroke="#5d7fd1" stroke-width="2"/>
+  <text x="700" y="215" text-anchor="middle" class="boxTitle">2) UDP Frame Packaging</text>
+  <text x="550" y="248" class="boxText">- Header marker: 0xAA (13 bytes)</text>
+  <text x="550" y="277" class="boxText">- Payload split into 1400-byte chunks</text>
+  <text x="550" y="306" class="boxText">- End marker: 0xFF</text>
+
+  <rect x="970" y="170" width="360" height="160" rx="18" fill="url(#card)" stroke="#5d7fd1" stroke-width="2"/>
+  <text x="1150" y="215" text-anchor="middle" class="boxTitle">3) Python UDP Receiver</text>
+  <text x="1000" y="248" class="boxText">- Binds to 0.0.0.0:8080</text>
+  <text x="1000" y="277" class="boxText">- Rebuilds frame by markers + size</text>
+  <text x="1000" y="306" class="boxText">- Pushes frame into processing queue</text>
+
+  <rect x="250" y="420" width="410" height="180" rx="18" fill="url(#card)" stroke="#5d7fd1" stroke-width="2"/>
+  <text x="455" y="465" text-anchor="middle" class="boxTitle">4) Face + Eye Landmark Inference</text>
+  <text x="280" y="498" class="boxText">- dlib face detector + 68-point predictor</text>
+  <text x="280" y="527" class="boxText">- EAR-style blink ratio per eye</text>
+  <text x="280" y="556" class="boxText">- Temporal counters: sleep/drowsy/active</text>
+  <text x="280" y="585" class="boxText">- Status: 1 sleep, 2 drowsy, 3 active, 4 unknown</text>
+
+  <rect x="760" y="420" width="410" height="180" rx="18" fill="url(#card)" stroke="#5d7fd1" stroke-width="2"/>
+  <text x="965" y="465" text-anchor="middle" class="boxTitle">5) Feedback Packet to ESP32</text>
+  <text x="790" y="498" class="boxText">- UDP to ESP32:8081</text>
+  <text x="790" y="527" class="boxText">- 5-byte packet:</text>
+  <text x="790" y="556" class="boxText">  [4 bytes frame_counter][1 byte ai_result]</text>
+  <text x="790" y="585" class="boxText">- Current firmware alarms on ai_result == 1</text>
+
+  <rect x="470" y="690" width="460" height="140" rx="18" fill="url(#card)" stroke="#5d7fd1" stroke-width="2"/>
+  <text x="700" y="735" text-anchor="middle" class="boxTitle">6) Buzzer Actuation + Driver Alert</text>
+  <text x="500" y="768" class="boxText">- ESP32 parses result packet</text>
+  <text x="500" y="797" class="boxText">- Toggles BUZZER_PIN (GPIO2) for warning</text>
+
+  <path d="M 430 250 L 520 250" stroke="#8ab4ff" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 880 250 L 970 250" stroke="#8ab4ff" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+
+  <path d="M 1150 330 L 1150 395 L 965 395 L 965 420" stroke="#8ab4ff" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 965 600 L 965 655 L 700 655 L 700 690" stroke="#8ab4ff" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+
+  <path d="M 760 510 L 660 510" stroke="#8ab4ff" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 455 600 L 455 655 L 640 655 L 640 690" stroke="#8ab4ff" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+
+  <path d="M 700 690 L 700 645 L 250 645 L 250 330" stroke="#5cd4b2" stroke-width="3" stroke-dasharray="10 8" fill="none" marker-end="url(#arrow)"/>
+  <text x="90" y="640" class="label">Continuous loop (~real-time)</text>
+
+  <rect x="84" y="842" width="1230" height="44" rx="10" fill="#0e1731" stroke="#39568f"/>
+  <text x="700" y="871" text-anchor="middle" class="subtitle">Code sources: arduino.ino (capture + transport + buzzer), mainV2.py/main.py (receiver + AI pipeline), micro_model2.py (drowsiness classifier)</text>
+</svg>
